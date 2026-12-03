@@ -31,6 +31,10 @@ public static class SafeHttpClientResilience
         builder
             .AddResilienceHandler(PipelineName, pipeline =>
             {
+                // ShouldHandle is left at its default (5xx, 408, 429, HttpRequestException,
+                // TimeoutRejectedException). Notably a 404 does NOT count: the CCR proxy in Core
+                // answers 404 for an unknown organisation number, which is a valid answer rather
+                // than a failure (see SafeHttpClientResilienceTests.NotFoundResponses_DoNotOpenCircuit).
                 pipeline.AddCircuitBreaker(new HttpCircuitBreakerStrategyOptions
                 {
                     FailureRatio = 0.5,                          // open when >=50% of calls fail...
