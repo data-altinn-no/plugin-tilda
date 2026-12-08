@@ -118,14 +118,15 @@ var host = new HostBuilder()
 
         // Registers all implementations of ITildaDataSources under that interface, making it accessible with
         // dependency injection by injecting IEnumerable<ITildaDataSource> in constructor
-        Assembly.GetAssembly(typeof(Program))!
+        var types = Assembly.GetAssembly(typeof(Program))!
             .ExportedTypes
             .Where(type =>
                 type is { IsClass: true, Namespace: "Dan.Plugin.Tilda.TildaSources", IsNestedPrivate: false } &&
                 typeof(ITildaDataSource).IsAssignableFrom(type) &&
-                type != typeof(TildaDataSource))
-            .ToList()
-            .ForEach(type => services.AddTransient(typeof(ITildaDataSource), type));
+                type != typeof(TildaDataSource) &&
+                !string.IsNullOrWhiteSpace(settings.GetClassBaseUri(type.Name)))
+            .ToList();
+        types.ForEach(type => services.AddTransient(typeof(ITildaDataSource), type));
 
         services.AddSingleton<ITildaSourceProvider, TildaSourceProvider>();
 
