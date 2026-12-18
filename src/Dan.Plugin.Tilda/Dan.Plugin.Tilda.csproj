@@ -20,7 +20,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Altinn.ApiClients.Maskinporten" Version="10.2.1" />
+    <PackageReference Include="Altinn.ApiClients.Maskinporten" Version="10.2.2" />
     <PackageReference Include="CloudNative.CloudEvents.NewtonsoftJson" Version="2.9.0" />
     <!-- Experimental pre-release: Dan.Common with OpenTelemetry instead of classic AI SDK.
          Revert to a stable Dan.Common version once this is validated and released properly. -->
